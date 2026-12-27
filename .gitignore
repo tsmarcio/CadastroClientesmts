@@ -1,18 +1,29 @@
 # .NET
 bin/
 obj/
-
-# Visual Studio
-.vs/
+out/
+TestResults/
 *.user
+*.suo
+.vs/
 
-# Banco e dados locais
+# Banco local e dados (nunca versionar clientes reais)
 *.db
+*.db-shm
+*.db-wal
 *.mdf
 *.ldf
-appsettings.Local.json
 
-# Sistema
+# Configuração local e segredos
+.env
+.env.*
+appsettings.Local.json
+appsettings.*.local.json
+secrets.json
+
+# Sistema e editores
+.DS_Store
 Thumbs.db
 Desktop.ini
-.DS_Store
+.idea/
+.vscode/
