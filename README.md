@@ -4,6 +4,20 @@ Sistema web de **cadastro e gestão de clientes** em **ASP.NET Core MVC (.NET 8)
 
 > ⚠️ Demonstração: os dados de exemplo são **fictícios** (`@exemplo.com`) e só são criados em ambiente de desenvolvimento. Nunca versione banco de dados nem dados reais de clientes.
 
+## 🛠️ Ferramentas
+- ASP.NET Core MVC (.NET 8)
+- Entity Framework Core 8
+- SQLite
+- Razor
+- xUnit
+
+## 💻 Linguagens usadas
+- C#
+- HTML
+- CSS
+- JavaScript
+- SQL
+
 ## Funcionalidades
 
 - **Listagem** com busca por nome, e-mail ou telefone; filtro por ativos/inativos/todos; ordenação por nome, e-mail ou data de cadastro; **12 clientes por página**.
@@ -13,10 +27,6 @@ Sistema web de **cadastro e gestão de clientes** em **ASP.NET Core MVC (.NET 8)
 - Máscaras de telefone, CEP e CPF/CNPJ em JavaScript puro; mensagens de sucesso/erro; confirmação antes de inativar; estado vazio amigável.
 - Proteção contra envio duplicado/forjado (antiforgery), formulário só com campos editáveis (sem overposting), tratamento de e-mail duplicado e de edição simultânea (concorrência).
 - Cabeçalhos de segurança básicos, HTTPS/HSTS fora de desenvolvimento e página de erro amigável.
-
-## Tecnologias
-
-C# · ASP.NET Core MVC (.NET 8 LTS) · Entity Framework Core 8 · SQLite (padrão, sem instalar servidor de banco) · Razor · HTML5/CSS3 · JavaScript puro · xUnit (testes)
 
 ## Como rodar
 
