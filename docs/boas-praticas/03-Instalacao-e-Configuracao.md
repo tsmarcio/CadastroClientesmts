@@ -1,3 +1,3 @@
-# Cadastro de Clientes MTS (ASP.NET MVC) — Instalação e configuração
+# Instalação e configuração
 
-Pré-requisitos: SDK do .NET 6 ou superior (ou Visual Studio 2022+). Restaurar pacotes (`dotnet restore`), aplicar migrations se houver (`dotnet ef database update`) e executar (`dotnet run`), acessando a rota de clientes indicada no README original (/Cliente). String de conexão e segredos fora do Git, em configuração local/variáveis de ambiente.
+Pré-requisito: SDK do .NET 8. Na raiz do projeto: `dotnet restore` e `dotnet run`; abrir o endereço exibido no terminal. O banco local é criado na primeira execução e, em desenvolvimento, recebe três clientes fictícios de exemplo. Configuração: `ConnectionStrings:DefaultConnection` no `appsettings.json`; segredos, quando existirem, vão em variáveis de ambiente ou User Secrets, nunca no Git. Para produção, publicar atrás de HTTPS e trocar o banco conforme a necessidade (migrations versionadas estão no roadmap).

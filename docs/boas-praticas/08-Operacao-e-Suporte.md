@@ -1,3 +1,3 @@
-# Cadastro de Clientes MTS (ASP.NET MVC) — Operação e suporte
+# Operação e suporte
 
-Sem operação em produção localizada. Se um dia for usado de verdade: adicionar autenticação, backup do banco, LGPD (finalidade e retenção dos dados de clientes) e testes antes de publicar.
+Operação local/demo: `dotnet run`; o banco `clientes.db` fica ao lado da aplicação e pode ser copiado para backup (com o sistema parado). Problemas comuns: e-mail duplicado (mensagem na tela), porta ocupada (fechar a outra execução) e banco antigo incompatível após mudança de modelo (apagar o `clientes.db` local de demonstração e rodar de novo; nunca fazer isso com dados reais sem backup). Suporte: MTS Informática e Consultoria, pelo portfólio do autor. Roadmap: login, exportação CSV, migrations versionadas e histórico de alterações.

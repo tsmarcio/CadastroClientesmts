@@ -1,3 +1,3 @@
-# Cadastro de Clientes MTS (ASP.NET MVC) — Arquitetura
+# Arquitetura
 
-ASP.NET Core MVC em C# (.NET 6, conforme mts_create.csproj), padrão Controllers/Models/Views, Program.cs na raiz e Entity Framework para persistência (README cita SQL Server/LocalDB). Sem testes automatizados localizados.
+ASP.NET Core MVC (.NET 8 LTS) em camadas simples: `Controllers` (regras de tela e fluxo), `Models` (entidade Cliente e validação de documento), `ViewModels` (formulário só com campos editáveis e modelo da listagem), `Data` (AppDbContext do EF Core e seed fictício de desenvolvimento) e `Views` Razor com layout próprio em CSS/JS puros (sem framework de front-end). Persistência em SQLite por padrão (`clientes.db`, criado com EnsureCreated), com índice único de e-mail; a string de conexão fica em `appsettings.json`, sem segredo. Testes xUnit em projeto separado, com SQLite em memória.

@@ -1,3 +1,7 @@
-# Cadastro de Clientes MTS (ASP.NET MVC) — Requisitos
+# Requisitos
 
-Listar clientes em tabela; cadastrar e editar com validação; excluir com confirmação; layout responsivo. Autenticação de usuários não foi localizada no repositório — sem login, não deve ser exposto na internet com dados reais de clientes.
+- Cadastrar, editar, detalhar, inativar e reativar clientes (exclusão lógica, sem apagar histórico).
+- Campos: nome e e-mail obrigatórios (e-mail único), telefone, CPF/CNPJ opcional validado, endereço, cidade, UF, CEP, observações, situação ativo/inativo e datas de cadastro/atualização.
+- Listagem com busca (nome/e-mail/telefone), filtro por situação, ordenação e 12 itens por página.
+- Mensagens claras em português, confirmação antes de inativar e uso confortável no celular e no computador, sem rolagem horizontal.
+- Fora do escopo atual: login de usuários, exportação/importação e relatórios (roadmap).

@@ -1,6 +1,6 @@
-# Cadastro de Clientes MTS (ASP.NET MVC) — Visão geral
+# Cadastro de Clientes MTS — Visão geral
 
-Projeto ASP.NET MVC de gerenciamento de clientes com CRUD completo (criar, listar, editar e excluir), telas Razor com Bootstrap, validações de formulário e persistência com Entity Framework. Projeto de estudo/portfólio da MTS; não foi localizada operação em produção com dados reais.
+Sistema ASP.NET Core MVC (.NET 8) de cadastro de clientes com CRUD completo: busca, filtro ativo/inativo, ordenação, paginação de 12 por página, validações em português (incluindo CPF/CNPJ opcional), exclusão lógica com reativação e layout responsivo no padrão MTS. Banco SQLite por padrão via Entity Framework Core; dados de exemplo fictícios só em desenvolvimento.
 
 ## Documentos desta pasta
 - [Requisitos](01-Requisitos.md)

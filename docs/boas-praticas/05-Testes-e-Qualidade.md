@@ -1,3 +1,3 @@
-# Cadastro de Clientes MTS (ASP.NET MVC) — Testes e qualidade
+# Testes e qualidade
 
-Não foram localizados testes automatizados. Verificação manual: CRUD completo com cliente fictício, validação de campos obrigatórios, exclusão com confirmação e layout em tela pequena.
+Projeto `mts_create.Tests` (xUnit) cobrindo: validação de CPF/CNPJ pelos dígitos verificadores, nome/e-mail obrigatórios e formato, recusa de e-mail duplicado, busca com filtro de ativos e inativação lógica sem apagar o registro, usando SQLite em memória. Executar com `dotnet test mts_create.Tests/mts_create.Tests.csproj`. Verificação manual recomendada: fluxo completo cadastrar → buscar → editar → inativar → reativar, em tela de celular e computador. Registro honesto: a última ampliação foi revisada estaticamente no ambiente de preparação, sem SDK .NET disponível ali; rodar build e testes na máquina de desenvolvimento antes de publicar.
