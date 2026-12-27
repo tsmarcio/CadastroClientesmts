@@ -2,7 +2,7 @@
 
 Sistema web de **cadastro e gestão de clientes** em **ASP.NET Core MVC (.NET 8)**, com CRUD completo, busca, filtros, paginação, validações em português e layout responsivo no padrão visual MTS (amarelo/preto). Projeto da MTS Informática e Consultoria, usado como produto de estudo/portfólio e base para cadastros reais com os cuidados de segurança descritos abaixo.
 
-> ## ▶ [Abrir a demonstração clicável](https://raw.githack.com/tsmarcio/CadastroClientesmts/main/docs/index.html)
+> ## ▶ [Abrir a demonstração clicável](https://tsmarcio.github.io/CadastroClientesmts/)
 > Lista, cadastro, edição, busca e inativar/reativar funcionando no navegador, com **dados fictícios** salvos só no seu aparelho. O sistema completo é o ASP.NET Core deste repositório (veja "Como rodar").
 
 > ⚠️ Demonstração: os dados de exemplo são **fictícios** (`@exemplo.com`) e só são criados em ambiente de desenvolvimento. Nunca versione banco de dados nem dados reais de clientes.
