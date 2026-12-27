@@ -1,28 +1,29 @@
-🔹 Descrição:
-Projeto desenvolvido em ASP.NET MVC para gerenciamento de clientes, com operações CRUD (Create, Read, Update, Delete). Inclui:
-Views (telas) para listagem, cadastro, edição e exclusão.
-Integração com Entity Framework para persistência em banco de dados.
-Validações de formulário e layout responsivo.
+# Cadastro de Clientes MTS
 
-✨ Funcionalidades:
-✔️ Listagem de clientes (Index.cshtml) com tabela dinâmica.
-✔️ Cadastro e edição de dados com validação.
-✔️ Exclusão segura com confirmação.
-✔️ Design organizado com Bootstrap.
+Projeto **ASP.NET MVC** para gerenciamento de clientes, com operações **CRUD** completas: listagem, cadastro, edição e exclusão com confirmação, validações de formulário e layout responsivo com Bootstrap.
 
-🛠️ Tecnologias:
-Back-end: ASP.NET MVC, C#, Entity Framework.
-Front-end: Razor Pages, HTML5, CSS3, Bootstrap.
-Banco de dados: SQL Server (ou LocalDB).
+## Tecnologias
+C# · ASP.NET Core MVC (.NET 6) · Entity Framework · Razor · HTML5/CSS3 · Bootstrap · SQL Server/LocalDB
 
-🚀 Como executar:
-Clone o repositório.
-Restaure os pacotes NuGet (Update-Package no PMC).
-Execute as migrations (Update-Database).
-Acesse http://localhost:porta/Cliente.
+## Como executar
+Pré-requisitos: SDK do .NET 6+ ou Visual Studio 2022+.
 
-📌 Pré-requisitos:
-Visual Studio 2022+.
-.NET Framework 4.7+ ou .NET Core 6+.
+```bash
+dotnet restore
+dotnet run
+```
 
-📄 Licença: MIT.
+Acesse a rota de clientes (`/Cliente`) no endereço local exibido no terminal. String de conexão e segredos ficam em configuração local, fora do Git.
+
+## Estrutura
+```text
+Controllers/   Controladores MVC
+Models/        Modelos de dados
+Views/         Telas Razor
+Program.cs     Inicialização da aplicação
+docs/boas-praticas/  Documentação de boas práticas (9 documentos)
+```
+
+> Demonstração com dados fictícios: não versionar banco nem dados reais de clientes.
+
+**Autor:** Márcio Teles — [Portfólio](https://tsmarcio.github.io/powerbi-portfolio/)
