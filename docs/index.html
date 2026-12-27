@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cadastro de Clientes MTS — Demonstração</title>
+<style>
+:root{--amarelo:#ffd400;--preto:#111;--cinza:#f4f4f4;--borda:#ddd;--vermelho:#b3261e;--verde:#146c2e}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--preto);background:var(--cinza)}
+.topo{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--preto);color:#fff;padding:14px 20px}
+.marca{color:var(--amarelo);font-weight:800;font-size:1.25rem;text-decoration:none}
+.marca span{color:#fff;font-weight:600}
+.topo nav{display:flex;gap:16px}
+.topo nav a{color:#fff;text-decoration:none;font-weight:600;cursor:pointer}
+.conteudo{max-width:1100px;margin:0 auto;padding:20px 16px 32px}
+.rodape{text-align:center;color:#555;padding:18px;font-size:.9rem}
+h1{margin:0 0 16px;font-size:1.6rem}
+.cabecalho-pagina{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.cabecalho-pagina h1{margin:0}
+.botao{display:inline-flex;align-items:center;justify-content:center;min-width:132px;padding:10px 16px;border:2px solid var(--preto);border-radius:8px;background:var(--amarelo);color:var(--preto);font-weight:700;text-decoration:none;cursor:pointer;font-size:1rem}
+.botao.secundario{background:#fff}
+.botao.perigo{background:var(--vermelho);border-color:var(--vermelho);color:#fff}
+.botao.pequeno{min-width:84px;padding:6px 10px;font-size:.9rem}
+.filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.filtros input[type=search]{flex:1 1 260px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--borda);border-radius:8px;font:inherit;background:#fff}
+.filtros select{width:auto}
+.cartao{background:#fff;border:1px solid var(--borda);border-radius:12px;padding:20px}
+.vazio{text-align:center}
+.tabela-caixa{background:#fff;border:1px solid var(--borda);border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px;text-align:left;border-bottom:1px solid var(--borda);vertical-align:middle;word-break:break-word}
+th{background:var(--preto);color:var(--amarelo)}
+.acoes{white-space:nowrap;text-align:right}
+.acoes .botao{margin-left:6px}
+.selo{padding:3px 10px;border-radius:999px;font-weight:700;font-size:.85rem}
+.selo.ativo{background:#dff2e3;color:var(--verde)}
+.selo.inativo{background:#f3d9d7;color:var(--vermelho)}
+.paginacao{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:14px}
+.botoes-pagina{display:flex;gap:8px}
+.grade-form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.campo label{display:block;font-weight:700;margin-bottom:6px}
+.campo.largo{grid-column:1/-1}
+.campo-check{display:flex;gap:8px;align-items:center;font-weight:700}
+.campo-check input{width:auto}
+.aviso{padding:12px 16px;border-radius:8px;margin-bottom:16px;font-weight:600}
+.aviso.sucesso{background:#dff2e3;color:var(--verde)}
+.aviso.erro{background:#f3d9d7;color:var(--vermelho)}
+.aviso.demo{background:#fff3b0;color:#5c4a00;border:1px solid var(--amarelo)}
+.acoes-form{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.detalhes{display:grid;grid-template-columns:180px 1fr;gap:10px 16px}
+.detalhes dt{font-weight:700}
+.detalhes dd{margin:0;word-break:break-word}
+@media (max-width:720px){
+  .grade-form{grid-template-columns:1fr}
+  .detalhes{grid-template-columns:1fr}
+  thead{display:none}
+  tr{display:block;padding:10px 0;border-bottom:1px solid var(--borda)}
+  td{display:flex;justify-content:space-between;gap:14px;border:0;padding:6px 12px}
+  td::before{content:attr(data-rotulo);font-weight:700}
+  td.acoes{justify-content:flex-end;white-space:normal}
+  .filtros .botao{flex:1}
+}
+</style>
+</head>
+<body>
+<header class="topo">
+  <a class="marca" href="#" onclick="ir('lista');return false">MTS <span>Cadastro de Clientes</span></a>
+  <nav><a onclick="ir('lista')">Clientes</a><a onclick="ir('novo')">Novo cliente</a></nav>
+</header>
+<main class="conteudo">
+  <div class="aviso demo">▶ Demonstração clicável com <strong>dados fictícios</strong>, salvos só no seu navegador. O sistema completo é o ASP.NET Core (.NET 8) do <a href="https://github.com/tsmarcio/CadastroClientesmts" target="_blank" rel="noopener">repositório no GitHub</a> — rode com <code>dotnet run</code>.</div>
+  <div id="mensagem"></div>
+  <div id="app"></div>
+</main>
+<footer class="rodape">MTS Informática e Consultoria · Demonstração com dados fictícios</footer>
+<script>
+const CHAVE='cadastro-clientes-mts-demo-v1';
+const semente=[
+ {id:1,nome:'Cliente Exemplo Um',email:'exemplo1@exemplo.com',telefone:'(21) 90000-0001',documento:'',endereco:'Rua Exemplo, 100',cidade:'Rio de Janeiro',uf:'RJ',cep:'20000-000',obs:'Cliente fictício de demonstração.',ativo:true,criado:'27/12/2026 10:00'},
+ {id:2,nome:'Cliente Exemplo Dois',email:'exemplo2@exemplo.com',telefone:'(21) 90000-0002',documento:'',endereco:'Av. Exemplo, 200',cidade:'Niterói',uf:'RJ',cep:'24000-000',obs:'',ativo:true,criado:'27/12/2026 10:05'},
+ {id:3,nome:'Empresa Exemplo LTDA',email:'contato@empresa-exemplo.com',telefone:'(21) 3000-0000',documento:'',endereco:'Rua Comercial, 300',cidade:'São Paulo',uf:'SP',cep:'01000-000',obs:'Empresa fictícia.',ativo:false,criado:'27/12/2026 10:10'},
+ {id:4,nome:'Ana Exemplo',email:'ana@exemplo.com',telefone:'(21) 90000-0004',documento:'',endereco:'',cidade:'Duque de Caxias',uf:'RJ',cep:'',obs:'',ativo:true,criado:'27/12/2026 10:15'},
+ {id:5,nome:'Bruno Exemplo',email:'bruno@exemplo.com',telefone:'(21) 90000-0005',documento:'',endereco:'',cidade:'São Gonçalo',uf:'RJ',cep:'',obs:'',ativo:true,criado:'27/12/2026 10:20'}
+];
+let clientes;
+try{clientes=JSON.parse(localStorage.getItem(CHAVE))||null}catch(e){clientes=null}
+if(!Array.isArray(clientes)){clientes=JSON.parse(JSON.stringify(semente));salvar()}
+let busca='',status='ativos',pagina=1;
+const app=document.getElementById('app');
+function salvar(){try{localStorage.setItem(CHAVE,JSON.stringify(clientes))}catch(e){}}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function msg(t,erro){document.getElementById('mensagem').innerHTML=t?`<div class="aviso ${erro?'erro':'sucesso'}" role="status">${esc(t)}</div>`:''}
+function ir(tela,id){msg('');if(tela==='lista')lista();else if(tela==='novo')form(null);else if(tela==='editar')form(clientes.find(c=>c.id===id));else if(tela==='ver')detalhes(clientes.find(c=>c.id===id));window.scrollTo(0,0)}
+function filtrados(){
+  const b=busca.trim().toLowerCase();
+  return clientes.filter(c=>(status==='todos'||(status==='ativos')===c.ativo)&&(!b||c.nome.toLowerCase().includes(b)||c.email.toLowerCase().includes(b)||(c.telefone||'').includes(b)))
+    .sort((a,b)=>a.nome.localeCompare(b.nome,'pt-BR'));
+}
+function lista(){
+  const todos=filtrados(),porPagina=12,totalPaginas=Math.max(1,Math.ceil(todos.length/porPagina));
+  if(pagina>totalPaginas)pagina=totalPaginas;
+  const itens=todos.slice((pagina-1)*porPagina,pagina*porPagina);
+  let h=`<div class="cabecalho-pagina"><h1>Clientes</h1><a class="botao" onclick="ir('novo')">＋ Novo cliente</a></div>
+  <form class="filtros" onsubmit="buscar(event)">
+    <input type="search" id="busca" value="${esc(busca)}" placeholder="Buscar por nome, e-mail ou telefone" aria-label="Buscar">
+    <select id="status" aria-label="Situação">
+      <option value="ativos" ${status==='ativos'?'selected':''}>Ativos</option>
+      <option value="inativos" ${status==='inativos'?'selected':''}>Inativos</option>
+      <option value="todos" ${status==='todos'?'selected':''}>Todos</option>
+    </select>
+    <button class="botao" type="submit">Buscar</button>
+    <a class="botao secundario" onclick="limpar()">Limpar</a>
+  </form>`;
+  if(!itens.length){
+    h+=`<section class="cartao vazio"><h2>Nenhum cliente encontrado</h2><p>${busca?'Tente outra busca ou limpe os filtros.':'Ainda não há clientes nesta situação.'}</p><a class="botao" onclick="ir('novo')">Cadastrar cliente</a></section>`;
+  }else{
+    h+=`<div class="tabela-caixa"><table><thead><tr><th>Nome</th><th>E-mail</th><th>Telefone</th><th>Cidade/UF</th><th>Situação</th><th class="acoes">Ações</th></tr></thead><tbody>`;
+    for(const c of itens){
+      h+=`<tr><td data-rotulo="Nome"><strong>${esc(c.nome)}</strong></td><td data-rotulo="E-mail">${esc(c.email)}</td><td data-rotulo="Telefone">${esc(c.telefone||'—')}</td><td data-rotulo="Cidade/UF">${esc(c.cidade||'—')}${c.uf?'/'+esc(c.uf):''}</td><td data-rotulo="Situação"><span class="selo ${c.ativo?'ativo':'inativo'}">${c.ativo?'Ativo':'Inativo'}</span></td>
+      <td class="acoes"><a class="botao pequeno" onclick="ir('ver',${c.id})">Ver</a><a class="botao pequeno" onclick="ir('editar',${c.id})">Editar</a>${c.ativo?`<a class="botao pequeno perigo" onclick="inativar(${c.id})">Inativar</a>`:`<a class="botao pequeno" onclick="reativar(${c.id})">Reativar</a>`}</td></tr>`;
+    }
+    h+=`</tbody></table></div><nav class="paginacao"><span>${todos.length} cliente(s) · página ${pagina} de ${totalPaginas}</span><span class="botoes-pagina">${pagina>1?`<a class="botao pequeno" onclick="pagina--;lista()">Anterior</a>`:''}${pagina<totalPaginas?`<a class="botao pequeno" onclick="pagina++;lista()">Próxima</a>`:''}</span></nav>`;
+  }
+  app.innerHTML=h;
+}
+function buscar(e){e.preventDefault();busca=document.getElementById('busca').value;status=document.getElementById('status').value;pagina=1;lista()}
+function limpar(){busca='';status='ativos';pagina=1;lista()}
+function campo(rotulo,id,valor,extra='',largo=false){return `<div class="campo ${largo?'largo':''}"><label for="${id}">${rotulo}</label><input id="${id}" value="${esc(valor||'')}" ${extra}></div>`}
+function form(c){
+  const novo=!c;c=c||{ativo:true};
+  app.innerHTML=`<section class="cartao"><h1>${novo?'Novo cliente':'Editar cliente'}</h1>
+  <form onsubmit="salvarCliente(event,${novo?'null':c.id})"><div class="grade-form">
+    ${campo('Nome','f-nome',c.nome,'required maxlength="120"',true)}
+    ${campo('E-mail','f-email',c.email,'type="email" required maxlength="160"')}
+    ${campo('Telefone','f-telefone',c.telefone,'placeholder="(21) 90000-0000"')}
+    ${campo('CPF/CNPJ (opcional)','f-documento',c.documento,'placeholder="CPF ou CNPJ (opcional)"')}
+    ${campo('Endereço','f-endereco',c.endereco,'',true)}
+    ${campo('Cidade','f-cidade',c.cidade)}
+    ${campo('UF','f-uf',c.uf,'maxlength="2" style="text-transform:uppercase" placeholder="RJ"')}
+    ${campo('CEP','f-cep',c.cep,'placeholder="00000-000"')}
+    <div class="campo largo"><label for="f-obs">Observações</label><textarea id="f-obs" rows="3">${esc(c.obs||'')}</textarea></div>
+    <label class="campo-check"><input type="checkbox" id="f-ativo" ${c.ativo?'checked':''}> Cliente ativo</label>
+  </div>
+  <div class="acoes-form"><button class="botao" type="submit">${novo?'Cadastrar':'Salvar'}</button><a class="botao secundario" onclick="ir('lista')">Voltar</a></div>
+  </form></section>`;
+}
+function salvarCliente(e,id){
+  e.preventDefault();
+  const v=s=>document.getElementById(s).value.trim();
+  const dados={nome:v('f-nome'),email:v('f-email').toLowerCase(),telefone:v('f-telefone'),documento:v('f-documento'),endereco:v('f-endereco'),cidade:v('f-cidade'),uf:v('f-uf').toUpperCase(),cep:v('f-cep'),obs:v('f-obs'),ativo:document.getElementById('f-ativo').checked};
+  if(!dados.nome||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(dados.email)){msg('Confira o nome e um e-mail válido.',true);return}
+  if(clientes.some(c=>c.email.toLowerCase()===dados.email&&c.id!==id)){msg('Já existe um cliente com este e-mail.',true);return}
+  if(id===null){dados.id=Math.max(0,...clientes.map(c=>c.id))+1;dados.criado=new Date().toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});clientes.push(dados);msg('Cliente cadastrado com sucesso.')}
+  else{Object.assign(clientes.find(c=>c.id===id),dados);msg('Cliente atualizado com sucesso.')}
+  salvar();status='todos';pagina=1;lista();
+}
+function detalhes(c){
+  if(!c){lista();return}
+  const linha=(r,v)=>`<dt>${r}</dt><dd>${esc(v||'—')}</dd>`;
+  app.innerHTML=`<section class="cartao"><h1>${esc(c.nome)}</h1><dl class="detalhes">
+  ${linha('E-mail',c.email)}${linha('Telefone',c.telefone)}${linha('CPF/CNPJ',c.documento)}${linha('Endereço',c.endereco)}
+  ${linha('Cidade/UF',(c.cidade||'—')+(c.uf?'/'+c.uf:''))}${linha('CEP',c.cep)}${linha('Observações',c.obs)}
+  <dt>Situação</dt><dd><span class="selo ${c.ativo?'ativo':'inativo'}">${c.ativo?'Ativo':'Inativo'}</span></dd>
+  ${linha('Cadastrado em',c.criado)}</dl>
+  <div class="acoes-form"><a class="botao" onclick="ir('editar',${c.id})">Editar</a><a class="botao secundario" onclick="ir('lista')">Voltar</a></div></section>`;
+}
+function inativar(id){const c=clientes.find(x=>x.id===id);if(confirm('Inativar '+c.nome+'? Ele sai dos ativos, sem apagar o histórico.')){c.ativo=false;salvar();msg('Cliente inativado.');lista()}}
+function reativar(id){const c=clientes.find(x=>x.id===id);c.ativo=true;salvar();msg('Cliente reativado.');lista()}
+lista();
+</script>
+</body>
+</html>

@@ -8,4 +8,10 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.8" />
   </ItemGroup>
+  <!-- Os testes vivem em projeto próprio; fora da compilação do sistema. -->
+  <ItemGroup>
+    <Compile Remove="mts_create.Tests\**\*.cs" />
+    <Content Remove="mts_create.Tests\**\*" />
+    <None Remove="mts_create.Tests\**\*" />
+  </ItemGroup>
 </Project>

@@ -14,7 +14,7 @@ h1{margin:0 0 16px;font-size:1.6rem}
 .botao{display:inline-flex;align-items:center;justify-content:center;min-width:132px;padding:10px 16px;border:2px solid var(--preto);border-radius:8px;background:var(--amarelo);color:var(--preto);font-weight:700;text-decoration:none;cursor:pointer;font-size:1rem}
 .botao.secundario{background:#fff}
 .botao.perigo{background:var(--vermelho);border-color:var(--vermelho);color:#fff}
-.botao.pequeno{min-width:84px;padding:6px 10px;font-size:.9rem}
+.botao.pequeno{min-width:72px;padding:6px 10px;font-size:.9rem}
 .filtros{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
 .filtros input[type=search]{flex:1 1 260px}
 input,select,textarea{width:100%;padding:10px;border:1px solid var(--borda);border-radius:8px;font:inherit;background:#fff}
@@ -23,7 +23,8 @@ input,select,textarea{width:100%;padding:10px;border:1px solid var(--borda);bord
 .vazio{text-align:center}
 .tabela-caixa{background:#fff;border:1px solid var(--borda);border-radius:12px;overflow:hidden}
 table{width:100%;border-collapse:collapse}
-th,td{padding:12px;text-align:left;border-bottom:1px solid var(--borda);vertical-align:middle;word-break:break-word}
+th,td{padding:12px;text-align:left;border-bottom:1px solid var(--borda);vertical-align:middle}
+th{white-space:nowrap}
 th{background:var(--preto);color:var(--amarelo)}
 th a{color:var(--amarelo);text-decoration:none}
 .acoes{white-space:nowrap;text-align:right}

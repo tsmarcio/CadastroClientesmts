@@ -2,6 +2,9 @@
 
 Sistema web de **cadastro e gestão de clientes** em **ASP.NET Core MVC (.NET 8)**, com CRUD completo, busca, filtros, paginação, validações em português e layout responsivo no padrão visual MTS (amarelo/preto). Projeto da MTS Informática e Consultoria, usado como produto de estudo/portfólio e base para cadastros reais com os cuidados de segurança descritos abaixo.
 
+> ## ▶ [Abrir a demonstração clicável](https://tsmarcio.github.io/CadastroClientesmts/)
+> Lista, cadastro, edição, busca e inativar/reativar funcionando no navegador, com **dados fictícios** salvos só no seu aparelho. O sistema completo é o ASP.NET Core deste repositório (veja "Como rodar").
+
 > ⚠️ Demonstração: os dados de exemplo são **fictícios** (`@exemplo.com`) e só são criados em ambiente de desenvolvimento. Nunca versione banco de dados nem dados reais de clientes.
 
 ## 🛠️ Ferramentas
@@ -18,6 +21,18 @@ Sistema web de **cadastro e gestão de clientes** em **ASP.NET Core MVC (.NET 8)
 - JavaScript
 - SQL
 
+## Telas do sistema rodando
+
+| Lista de clientes | Novo cliente |
+|---|---|
+| ![Lista de clientes](imagens/01-lista-clientes.png) | ![Novo cliente](imagens/02-novo-cliente.png) |
+
+| Detalhes do cliente | No celular |
+|---|---|
+| ![Detalhes do cliente](imagens/03-detalhes-cliente.png) | ![Lista no celular](imagens/04-lista-celular.png) |
+
+*Telas reais do sistema .NET rodando localmente, somente com clientes fictícios de exemplo.*
+
 ## Funcionalidades
 
 - **Listagem** com busca por nome, e-mail ou telefone; filtro por ativos/inativos/todos; ordenação por nome, e-mail ou data de cadastro; **12 clientes por página**.
@@ -27,6 +42,10 @@ Sistema web de **cadastro e gestão de clientes** em **ASP.NET Core MVC (.NET 8)
 - Máscaras de telefone, CEP e CPF/CNPJ em JavaScript puro; mensagens de sucesso/erro; confirmação antes de inativar; estado vazio amigável.
 - Proteção contra envio duplicado/forjado (antiforgery), formulário só com campos editáveis (sem overposting), tratamento de e-mail duplicado e de edição simultânea (concorrência).
 - Cabeçalhos de segurança básicos, HTTPS/HSTS fora de desenvolvimento e página de erro amigável.
+
+## Tecnologias
+
+C# · ASP.NET Core MVC (.NET 8 LTS) · Entity Framework Core 8 · SQLite (padrão, sem instalar servidor de banco) · Razor · HTML5/CSS3 · JavaScript puro · xUnit (testes)
 
 ## Como rodar
 
@@ -45,7 +64,7 @@ Abra o endereço exibido no terminal (por padrão `https://localhost:5001`). Na 
 dotnet test mts_create.Tests/mts_create.Tests.csproj
 ```
 
-Os testes cobrem validação de CPF/CNPJ, campos obrigatórios, e-mail duplicado, busca/filtro e inativação lógica, usando SQLite em memória.
+Os testes cobrem validação de CPF/CNPJ, campos obrigatórios, e-mail duplicado, busca/filtro e inativação lógica, usando SQLite em memória. Em 27/12/2026 o sistema foi compilado e rodado de verdade (SDK .NET 8.0.428): build sem erros nem avisos, **9 de 9 testes passando** e fluxo completo conferido na tela (listar, cadastrar, buscar, editar, detalhes, inativar e reativar).
 
 ## Estrutura
 
@@ -59,6 +78,8 @@ Views/Shared/         Layout MTS, validação e página de erro
 wwwroot/              CSS e JavaScript (máscaras e confirmação)
 mts_create.Tests/     Testes xUnit
 docs/boas-praticas/   Documentação de boas práticas (9 documentos)
+docs/index.html       Demonstração clicável publicada no GitHub Pages
+imagens/              Telas reais do sistema rodando
 ```
 
 ## Segurança e LGPD
