@@ -1,0 +1,52 @@
+@model ClienteFormViewModel
+<div asp-validation-summary="ModelOnly" class="aviso erro"></div>
+<div class="grade-form">
+    <div class="campo largo">
+        <label asp-for="Nome"></label>
+        <input asp-for="Nome" autocomplete="name" />
+        <span asp-validation-for="Nome" class="erro-campo"></span>
+    </div>
+    <div class="campo">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" type="email" autocomplete="email" />
+        <span asp-validation-for="Email" class="erro-campo"></span>
+    </div>
+    <div class="campo">
+        <label asp-for="Telefone"></label>
+        <input asp-for="Telefone" data-mascara="telefone" inputmode="tel" autocomplete="tel" placeholder="(21) 90000-0000" />
+        <span asp-validation-for="Telefone" class="erro-campo"></span>
+    </div>
+    <div class="campo">
+        <label asp-for="CpfCnpj"></label>
+        <input asp-for="CpfCnpj" data-mascara="documento" inputmode="numeric" placeholder="CPF ou CNPJ (opcional)" />
+        <span asp-validation-for="CpfCnpj" class="erro-campo"></span>
+    </div>
+    <div class="campo largo">
+        <label asp-for="Endereco"></label>
+        <input asp-for="Endereco" autocomplete="street-address" />
+        <span asp-validation-for="Endereco" class="erro-campo"></span>
+    </div>
+    <div class="campo">
+        <label asp-for="Cidade"></label>
+        <input asp-for="Cidade" />
+        <span asp-validation-for="Cidade" class="erro-campo"></span>
+    </div>
+    <div class="campo pequeno">
+        <label asp-for="Uf"></label>
+        <input asp-for="Uf" maxlength="2" style="text-transform:uppercase" placeholder="RJ" />
+        <span asp-validation-for="Uf" class="erro-campo"></span>
+    </div>
+    <div class="campo">
+        <label asp-for="Cep"></label>
+        <input asp-for="Cep" data-mascara="cep" inputmode="numeric" placeholder="00000-000" />
+        <span asp-validation-for="Cep" class="erro-campo"></span>
+    </div>
+    <div class="campo largo">
+        <label asp-for="Observacoes"></label>
+        <textarea asp-for="Observacoes" rows="3"></textarea>
+        <span asp-validation-for="Observacoes" class="erro-campo"></span>
+    </div>
+    <label class="campo-check">
+        <input asp-for="Ativo" /> Cliente ativo
+    </label>
+</div>

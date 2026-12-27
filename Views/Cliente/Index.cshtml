@@ -1,27 +1,71 @@
-@model List<mts_create.Models.Cliente>
+@model ClienteIndexViewModel
+@{ ViewData["Title"] = "Clientes"; }
+<div class="cabecalho-pagina">
+    <h1>Clientes</h1>
+    <a class="botao" asp-action="Create">＋ Novo cliente</a>
+</div>
 
-@{
-    ViewData["Title"] = "Lista de Clientes";
+<form method="get" class="filtros">
+    <input type="search" name="busca" value="@Model.Busca" placeholder="Buscar por nome, e-mail ou telefone" aria-label="Buscar" />
+    <select name="status" aria-label="Situação">
+        <option value="ativos" selected="@(Model.Status == "ativos")">Ativos</option>
+        <option value="inativos" selected="@(Model.Status == "inativos")">Inativos</option>
+        <option value="todos" selected="@(Model.Status == "todos")">Todos</option>
+    </select>
+    <button class="botao" type="submit">Buscar</button>
+    <a class="botao secundario" asp-action="Index">Limpar</a>
+</form>
+
+@if (!Model.Clientes.Any())
+{
+    <section class="cartao vazio">
+        <h2>Nenhum cliente encontrado</h2>
+        <p>@(string.IsNullOrWhiteSpace(Model.Busca) ? "Ainda não há clientes nesta situação." : "Tente outra busca ou limpe os filtros.")</p>
+        <a class="botao" asp-action="Create">Cadastrar cliente</a>
+    </section>
 }
-
-<h2>@ViewData["Title"]</h2>
-
-<table class="table">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Nome</th>
-            <th>Email</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var cliente in Model)
+else
+{
+    <div class="tabela-caixa">
+    <table>
+        <thead><tr>
+            <th><a asp-action="Index" asp-route-busca="@Model.Busca" asp-route-status="@Model.Status" asp-route-ordenar="nome" asp-route-descendente="@(Model.Ordenar == "nome" && !Model.Descendente)">Nome</a></th>
+            <th><a asp-action="Index" asp-route-busca="@Model.Busca" asp-route-status="@Model.Status" asp-route-ordenar="email" asp-route-descendente="@(Model.Ordenar == "email" && !Model.Descendente)">E-mail</a></th>
+            <th>Telefone</th><th>Cidade/UF</th><th>Situação</th><th class="acoes">Ações</th>
+        </tr></thead>
+        <tbody>
+        @foreach (var c in Model.Clientes)
         {
             <tr>
-                <td>@cliente.Id</td>
-                <td>@cliente.Nome</td>
-                <td>@cliente.Email</td>
+                <td data-rotulo="Nome"><strong>@c.Nome</strong></td>
+                <td data-rotulo="E-mail">@c.Email</td>
+                <td data-rotulo="Telefone">@(c.Telefone ?? "—")</td>
+                <td data-rotulo="Cidade/UF">@(c.Cidade ?? "—")@(c.Uf is null ? "" : "/" + c.Uf)</td>
+                <td data-rotulo="Situação"><span class="selo @(c.Ativo ? "ativo" : "inativo")">@(c.Ativo ? "Ativo" : "Inativo")</span></td>
+                <td class="acoes">
+                    <a class="botao pequeno" asp-action="Details" asp-route-id="@c.Id">Ver</a>
+                    <a class="botao pequeno" asp-action="Edit" asp-route-id="@c.Id">Editar</a>
+                    @if (c.Ativo)
+                    { <a class="botao pequeno perigo" asp-action="Delete" asp-route-id="@c.Id">Inativar</a> }
+                    else
+                    {
+                        <form asp-action="Reativar" asp-route-id="@c.Id" method="post" class="em-linha">
+                            <button class="botao pequeno" type="submit">Reativar</button>
+                        </form>
+                    }
+                </td>
             </tr>
         }
-    </tbody>
-</table>
+        </tbody>
+    </table>
+    </div>
+    <nav class="paginacao" aria-label="Páginas">
+        <span>@Model.TotalRegistros cliente(s) · página @Model.Pagina de @Model.TotalPaginas</span>
+        <span class="botoes-pagina">
+            @if (Model.TemAnterior)
+            { <a class="botao pequeno" asp-action="Index" asp-route-busca="@Model.Busca" asp-route-status="@Model.Status" asp-route-ordenar="@Model.Ordenar" asp-route-descendente="@Model.Descendente" asp-route-pagina="@(Model.Pagina - 1)">Anterior</a> }
+            @if (Model.TemProxima)
+            { <a class="botao pequeno" asp-action="Index" asp-route-busca="@Model.Busca" asp-route-status="@Model.Status" asp-route-ordenar="@Model.Ordenar" asp-route-descendente="@Model.Descendente" asp-route-pagina="@(Model.Pagina + 1)">Próxima</a> }
+        </span>
+    </nav>
+}

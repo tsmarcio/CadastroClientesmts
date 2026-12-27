@@ -1,0 +1,21 @@
+@model Cliente
+@{ ViewData["Title"] = "Detalhes do cliente"; }
+<section class="cartao">
+    <h1>@Model.Nome</h1>
+    <dl class="detalhes">
+        <dt>E-mail</dt><dd>@Model.Email</dd>
+        <dt>Telefone</dt><dd>@(Model.Telefone ?? "—")</dd>
+        <dt>CPF/CNPJ</dt><dd>@(Model.CpfCnpj ?? "—")</dd>
+        <dt>Endereço</dt><dd>@(Model.Endereco ?? "—")</dd>
+        <dt>Cidade/UF</dt><dd>@(Model.Cidade ?? "—")@(Model.Uf is null ? "" : "/" + Model.Uf)</dd>
+        <dt>CEP</dt><dd>@(Model.Cep ?? "—")</dd>
+        <dt>Observações</dt><dd>@(Model.Observacoes ?? "—")</dd>
+        <dt>Situação</dt><dd><span class="selo @(Model.Ativo ? "ativo" : "inativo")">@(Model.Ativo ? "Ativo" : "Inativo")</span></dd>
+        <dt>Cadastrado em</dt><dd>@Model.CriadoEm.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd>
+        <dt>Atualizado em</dt><dd>@Model.AtualizadoEm.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd>
+    </dl>
+    <div class="acoes-form">
+        <a class="botao" asp-action="Edit" asp-route-id="@Model.Id">Editar</a>
+        <a class="botao secundario" asp-action="Index">Voltar</a>
+    </div>
+</section>

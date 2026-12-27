@@ -1,0 +1,13 @@
+@model Cliente
+@{ ViewData["Title"] = "Inativar cliente"; }
+<section class="cartao">
+    <h1>Inativar cliente</h1>
+    <p>Tem certeza de que quer inativar <strong>@Model.Nome</strong> (@Model.Email)?</p>
+    <p>O cadastro não é apagado: ele sai da lista de ativos e pode ser reativado depois.</p>
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post" data-confirmar="Inativar este cliente?">
+        <div class="acoes-form">
+            <button class="botao perigo" type="submit">Inativar</button>
+            <a class="botao secundario" asp-action="Index">Cancelar</a>
+        </div>
+    </form>
+</section>

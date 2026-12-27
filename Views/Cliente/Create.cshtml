@@ -1,0 +1,13 @@
+@model ClienteFormViewModel
+@{ ViewData["Title"] = "Novo cliente"; }
+<section class="cartao">
+    <h1>Novo cliente</h1>
+    <form asp-action="Create" method="post">
+        <partial name="_Form" model="Model" />
+        <div class="acoes-form">
+            <button class="botao" type="submit">Salvar</button>
+            <a class="botao secundario" asp-action="Index">Voltar</a>
+        </div>
+    </form>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
