@@ -14,4 +14,4 @@ Sistema ASP.NET Core MVC (.NET 8) de cadastro de clientes com CRUD completo: bus
 
 ## Estado conferido em 27/12/2026
 
-Sistema compilado e rodado de verdade (SDK .NET 8.0.428): build sem erros nem avisos, 9 de 9 testes passando e fluxo completo conferido (listar, cadastrar, buscar, editar, detalhes, inativar e reativar), somente com dados fictícios. Demonstração clicável: https://tsmarcio.github.io/CadastroClientesmts/ (dados fictícios salvos no navegador; o sistema completo é o .NET deste repositório). Telas reais em `imagens/` na raiz do repositório.
+Sistema compilado e rodado de verdade (SDK .NET 8.0.428): build sem erros nem avisos, 9 de 9 testes passando e fluxo completo conferido (listar, cadastrar, buscar, editar, detalhes, inativar e reativar), somente com dados fictícios. Demonstração clicável: https://raw.githack.com/tsmarcio/CadastroClientesmts/main/docs/index.html (dados fictícios salvos no navegador; o sistema completo é o .NET deste repositório). Telas reais em `imagens/` na raiz do repositório.

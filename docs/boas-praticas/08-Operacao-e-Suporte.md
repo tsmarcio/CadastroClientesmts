@@ -4,7 +4,7 @@ Operação local/demo: `dotnet run`; o banco `clientes.db` fica ao lado da aplic
 
 ## Endereços
 
-- Demonstração clicável (dados fictícios): https://tsmarcio.github.io/CadastroClientesmts/ — republicada automaticamente pelo GitHub Actions a cada mudança em `docs/index.html`.
+- Demonstração clicável (dados fictícios): https://raw.githack.com/tsmarcio/CadastroClientesmts/main/docs/index.html — servida direto do arquivo `docs/index.html` deste repositório; habilitar o GitHub Pages (Settings → Pages → `main` + `/docs`) cria também o endereço `https://tsmarcio.github.io/CadastroClientesmts/`.
 - Sistema completo: `dotnet run` na raiz do projeto (SDK .NET 8).
 
 Pendências honestas antes de uso real: login/autenticação com perfis, migrations versionadas, backup programado do banco e processo LGPD.

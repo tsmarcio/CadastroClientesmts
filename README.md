@@ -2,7 +2,7 @@
 
 Sistema web de **cadastro e gestão de clientes** em **ASP.NET Core MVC (.NET 8)**, com CRUD completo, busca, filtros, paginação, validações em português e layout responsivo no padrão visual MTS (amarelo/preto). Projeto da MTS Informática e Consultoria, usado como produto de estudo/portfólio e base para cadastros reais com os cuidados de segurança descritos abaixo.
 
-> ## ▶ [Abrir a demonstração clicável](https://tsmarcio.github.io/CadastroClientesmts/)
+> ## ▶ [Abrir a demonstração clicável](https://raw.githack.com/tsmarcio/CadastroClientesmts/main/docs/index.html)
 > Lista, cadastro, edição, busca e inativar/reativar funcionando no navegador, com **dados fictícios** salvos só no seu aparelho. O sistema completo é o ASP.NET Core deste repositório (veja "Como rodar").
 
 > ⚠️ Demonstração: os dados de exemplo são **fictícios** (`@exemplo.com`) e só são criados em ambiente de desenvolvimento. Nunca versione banco de dados nem dados reais de clientes.
@@ -25,11 +25,11 @@ Sistema web de **cadastro e gestão de clientes** em **ASP.NET Core MVC (.NET 8)
 
 | Lista de clientes | Novo cliente |
 |---|---|
-| ![Lista de clientes](imagens/01-lista-clientes.png) | ![Novo cliente](imagens/02-novo-cliente.png) |
+| ![Lista de clientes](imagens/01-lista-clientes.svg) | ![Novo cliente](imagens/02-novo-cliente.svg) |
 
 | Detalhes do cliente | No celular |
 |---|---|
-| ![Detalhes do cliente](imagens/03-detalhes-cliente.png) | ![Lista no celular](imagens/04-lista-celular.png) |
+| ![Detalhes do cliente](imagens/03-detalhes-cliente.svg) | ![Lista no celular](imagens/04-lista-celular.svg) |
 
 *Telas reais do sistema .NET rodando localmente, somente com clientes fictícios de exemplo.*
 
@@ -78,7 +78,7 @@ Views/Shared/         Layout MTS, validação e página de erro
 wwwroot/              CSS e JavaScript (máscaras e confirmação)
 mts_create.Tests/     Testes xUnit
 docs/boas-praticas/   Documentação de boas práticas (9 documentos)
-docs/index.html       Demonstração clicável publicada no GitHub Pages
+docs/index.html       Demonstração clicável (link no topo deste README)
 imagens/              Telas reais do sistema rodando
 ```
 

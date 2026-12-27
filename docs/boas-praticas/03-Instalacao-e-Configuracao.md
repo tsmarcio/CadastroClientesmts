@@ -4,4 +4,4 @@ Pré-requisito: SDK do .NET 8. Na raiz do projeto: `dotnet restore` e `dotnet ru
 
 ## Sem instalar nada
 
-Demonstração clicável: https://tsmarcio.github.io/CadastroClientesmts/ — abre no navegador, com dados fictícios. Para o sistema completo, o caminho continua sendo SDK do .NET 8 + `dotnet run` na raiz do projeto (conferido em 27/12/2026 com o SDK 8.0.428; o endereço local exibido foi `http://localhost:5000`).
+Demonstração clicável: https://raw.githack.com/tsmarcio/CadastroClientesmts/main/docs/index.html — abre no navegador, com dados fictícios. Para o sistema completo, o caminho continua sendo SDK do .NET 8 + `dotnet run` na raiz do projeto (conferido em 27/12/2026 com o SDK 8.0.428; o endereço local exibido foi `http://localhost:5000`).

@@ -4,4 +4,4 @@ Na tela **Clientes**, use a busca por nome, e-mail ou telefone, o filtro Ativos/
 
 ## Experimente agora
 
-A demonstração em https://tsmarcio.github.io/CadastroClientesmts/ funciona igual ao descrito acima (buscar, filtrar, cadastrar, editar, ver, inativar e reativar), com clientes fictícios de exemplo salvos só no seu navegador. Telas reais do sistema em `imagens/` na raiz do repositório.
+A demonstração em https://raw.githack.com/tsmarcio/CadastroClientesmts/main/docs/index.html funciona igual ao descrito acima (buscar, filtrar, cadastrar, editar, ver, inativar e reativar), com clientes fictícios de exemplo salvos só no seu navegador. Telas reais do sistema em `imagens/` na raiz do repositório.
