@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Cadastro de Clientes MTS</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="topo">
+        <a class="marca" asp-controller="Cliente" asp-action="Index">MTS <span>Cadastro de Clientes</span></a>
+        <nav><a asp-controller="Cliente" asp-action="Index">Clientes</a>
+        <a asp-controller="Cliente" asp-action="Create">Novo cliente</a></nav>
+    </header>
+    <main class="conteudo">
+        @if (TempData["Sucesso"] is string sucesso)
+        { <div class="aviso sucesso" role="status">@sucesso</div> }
+        @if (TempData["Erro"] is string erro)
+        { <div class="aviso erro" role="alert">@erro</div> }
+        @RenderBody()
+    </main>
+    <footer class="rodape">MTS Informática e Consultoria · Demonstração com dados fictícios</footer>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
