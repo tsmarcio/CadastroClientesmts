@@ -23,13 +23,14 @@ Sistema web de **cadastro e gestão de clientes** em **ASP.NET Core MVC (.NET 8)
 
 ## Telas do sistema rodando
 
-| Lista de clientes | Novo cliente |
-|---|---|
-| ![Lista de clientes](imagens/01-lista-clientes.svg) | ![Novo cliente](imagens/02-novo-cliente.svg) |
+| Lista de clientes | Novo cliente | Detalhes do cliente |
+|---|---|---|
+| <img src="imagens/01-lista-clientes.svg" width="300" alt="Lista de clientes"> | <img src="imagens/02-novo-cliente.svg" width="300" alt="Novo cliente"> | <img src="imagens/03-detalhes-cliente.svg" width="300" alt="Detalhes do cliente"> |
 
-| Detalhes do cliente | No celular |
-|---|---|
-| ![Detalhes do cliente](imagens/03-detalhes-cliente.svg) | ![Lista no celular](imagens/04-lista-celular.svg) |
+<p align="center">
+  <img src="imagens/04-lista-celular.svg" width="240" alt="Lista de clientes no celular"><br>
+  <em>No celular (layout responsivo)</em>
+</p>
 
 *Telas reais do sistema .NET rodando localmente, somente com clientes fictícios de exemplo.*
 
